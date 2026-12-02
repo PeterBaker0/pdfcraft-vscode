@@ -1,0 +1,106 @@
+{
+  "name": "pdfcraft-vscode",
+  "displayName": "PDF Workbench (PdfCraft)",
+  "description": "Unofficial VS Code / Cursor editor that opens PDFs in the PdfCraft WebAssembly workbench.",
+  "version": "0.0.1",
+  "publisher": "peterbaker0",
+  "private": true,
+  "license": "MIT OR Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PeterBaker0/pdfcraft-vscode.git"
+  },
+  "homepage": "https://github.com/PeterBaker0/pdfcraft-vscode#readme",
+  "bugs": {
+    "url": "https://github.com/PeterBaker0/pdfcraft-vscode/issues"
+  },
+  "engines": {
+    "vscode": "^1.93.0",
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@10.33.4",
+  "categories": ["Other"],
+  "keywords": ["pdf", "pdfcraft", "pdf editor", "pdf viewer", "annotate"],
+  "main": "./dist/extension.js",
+  "extensionKind": ["ui"],
+  "activationEvents": [],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "pdfcraft.editor",
+        "displayName": "PdfCraft",
+        "selector": [{ "filenamePattern": "*.pdf" }],
+        "priority": "option"
+      }
+    ],
+    "commands": [
+      {
+        "command": "pdfcraft.openWith",
+        "title": "Open in PdfCraft",
+        "category": "PdfCraft"
+      },
+      {
+        "command": "pdfcraft.showOutput",
+        "title": "Show Output",
+        "category": "PdfCraft"
+      },
+      {
+        "command": "pdfcraft.openFromWorkspace",
+        "title": "Open PDF from Workspace",
+        "category": "PdfCraft"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "pdfcraft.openWith",
+          "when": "resourceExtname == .pdf",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "pdfcraft.openWith",
+          "when": "resourceExtname == .pdf"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "PdfCraft",
+      "properties": {
+        "pdfcraft.author": {
+          "type": "string",
+          "default": "",
+          "description": "Name used to sign comments in PdfCraft. When empty, git config user.name is used."
+        },
+        "pdfcraft.renderer": {
+          "type": "string",
+          "enum": ["auto", "webgl", "cpu"],
+          "default": "auto",
+          "description": "PdfCraft renderer. auto uses WebGPU then WebGL2; webgl forces WebGL2; cpu forces the CPU canvas path."
+        }
+      }
+    }
+  },
+  "pdfcraft": {
+    "version": "0.22.0"
+  },
+  "scripts": {
+    "fetch-pdfcraft": "node scripts/fetch-pdfcraft.mjs",
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "package": "vsce package --no-dependencies"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild", "keytar", "@vscode/vsce-sign"]
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/vscode": "^1.93.0",
+    "@vscode/vsce": "^3.7.1",
+    "esbuild": "^0.25.12",
+    "extract-zip": "^2.0.1",
+    "typescript": "^5.9.3"
+  }
+}

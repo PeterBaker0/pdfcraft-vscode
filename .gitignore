@@ -1,0 +1,9 @@
+node_modules/
+.pnpm-store/
+dist/
+media/pdfcraft/
+media/.pdfcraft-download/
+*.vsix
+*.pdf
+*.log
+.DS_Store
